@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Valentine's Week ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff4d6d; --dark-pink: #c9184a; --bg: #fff0f3; }
+        body { background-color: var(--bg); font-family: 'Poppins', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 90%; max-width: 500px; text-align: center; }
+        
+        .hidden { display: none; }
+        h1 { color: var(--pink); font-size: 1.5rem; }
+        #timer { font-weight: bold; color: #555; margin: 10px 0; font-size: 1.1rem; }
+
+        /* The Grid for the Week */
+        .week-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .day-box { cursor: pointer; transition: 0.3s; }
+        .day-box:hover { transform: scale(1.1); }
+        .env-icon { font-size: 40px; display: block; }
+        .day-label { font-size: 10px; font-weight: 600; color: var(--pink); text-transform: uppercase; }
+
+        /* Big Envelope/Modal */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; box-sizing: border-box; }
+        .letter { background: #fffcf2; width: 100%; max-width: 350px; padding: 20px; border-radius: 10px; position: relative; border: 2px solid #f1e3d3; box-shadow: inset 0 0 50px rgba(0,0,0,0.05); }
+        .letter img { width: 100%; border-radius: 5px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .letter h2 { color: var(--dark-pink); margin: 0; font-size: 1.2rem; }
+        .letter p { font-size: 14px; line-height: 1.6; color: #444; margin-top: 10px; }
+        .close-btn { background: var(--pink); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 15px; width: 100%; }
+
+        /* Button Trick */
+        .btn-box { position: relative; height: 100px; margin-top: 20px; }
+        #yesBtn { background: var(--pink); color: white; border: none; padding: 12px 30px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+        #noBtn { position: absolute; background: #ccc; color: white; border: none; padding: 12px 30px; border-radius: 50px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="page1">
+        <h1>Our Journey ❤️</h1>
+        <div id="timer">Counting...</div>
+        <hr style="border:0; height:1px; background:#eee">
+        <p>Before we see our week, tell me...</p>
+        <h3>Will you be my Valentine?</h3>
+        <div class="btn-box">
+            <button id="yesBtn" onclick="showPage(2)">YES!</button>
+            <button id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="page2">
+        <h1>Valentine's Week Vault 💖</h1>
+        <p>Click each day to unlock a memory</p>
+        
+        <div class="week-grid">
+            <div class="day-box" onclick="openLetter('Feb 7: Rose Day 🌹', 'https://i.postimg.cc/cLzgncK6/Whats-App-Image-2026-02-05-at-3-41-43-PM.jpg', 'Just like a rose, you make my life beautiful. Here is to our first of many!')">
+                <span class="env-icon">🌹</span><span class="day-label">Rose Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 8: Propose Day 💍', 'https://i.postimg.cc/Nf5QHvRb/Whats-App-Image-2026-02-05-at-3-41-43-PM-(1).jpg', 'I would choose you over and over again. No questions asked.')">
+                <span class="env-icon">💍</span><span class="day-label">Propose Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 9: Chocolate Day 🍫', 'https://i.postimg.cc/vmvJK0WB/Whats-App-Image-2026-02-05-at-3-41-44-PM.jpg', 'You are sweeter than any chocolate in this world!')">
+                <span class="env-icon">🍫</span><span class="day-label">Chocolate Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 10: Teddy Day 🧸', 'https://i.postimg.cc/D0tfzxjD/teddy.jpg', 'Whenever I am not there, imagine this teddy is giving you a hug.')">
+                <span class="env-icon">🧸</span><span class="day-label">Teddy Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 11: Promise Day 🤝', 'https://i.postimg.cc/XJGTv4R0/Whats-App-Image-2026-02-05-at-3-41-45-PM-(1).jpg', 'I promise to always be your partner in crime and your biggest supporter.')">
+                <span class="env-icon">🤝</span><span class="day-label">Promise Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 12: Hug Day 🤗', 'https://i.postimg.cc/NjCJ2Z7F/Whats-App-Image-2026-02-05-at-3-41-45-PM.jpg', 'One hug from you fixes everything. Missing your warmth!')">
+                <span class="env-icon">🤗</span><span class="day-label">Hug Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 13: Kiss Day 💋', 'https://i.postimg.cc/wTggwsKD/Whats-App-Image-2026-02-05-at-3-41-45-PM-(2).jpg', 'Sending you a million digital kisses until I can give you real ones!')">
+                <span class="env-icon">💋</span><span class="day-label">Kiss Day</span>
+            </div>
+            <div class="day-box" onclick="openLetter('Feb 14: Valentine Day ❤️', 'https://i.postimg.cc/dVhRp3rv/Whats-App-Image-2026-02-05-at-3-41-46-PM.jpg', 'Happy Valentine’s Day, Love! You are my forever.')" style="grid-column: span 2;">
+                <span class="env-icon">💝</span><span class="day-label">Valentine's Day</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="letterModal">
+        <div class="letter">
+            <h2 id="modalTitle">Day</h2>
+            <hr style="border:0; height:1px; background:#ddd; margin:10px 0;">
+            <img id="modalImg" src="" alt="Memory Photo">
+            <p id="modalMsg">Message goes here...</p>
+            <button class="close-btn" onclick="closeLetter()">Back to Vault</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Anniversary Logic
+        const startDate = new Date("October 16, 2025 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+        }, 1000);
+
+        // 2. Navigation
+        function showPage(num) {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        // 3. No Button Trick
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        }
+
+        // 4. Modal Logic
+        function openLetter(title, imgSrc, msg) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImg').src = imgSrc; // Put your image URL here
+            document.getElementById('modalMsg').innerText = msg;
+            document.getElementById('letterModal').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
